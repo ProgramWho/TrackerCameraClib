@@ -1,0 +1,1224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TrackerCameraClibClass</class>
+ <widget class="QMainWindow" name="TrackerCameraClibClass">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1800</width>
+    <height>1028</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>飞机全机水平测量系统 - 相机引导无靶球铆钉点自动测量</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* 全局背景色 */
+QMainWindow {
+    background-color: #1A2435;
+}
+
+/* 中央控件背景 */
+QWidget#centralWidget {
+    background-color: #1A2435;
+}
+
+/* 左侧面板容器背景 */
+QWidget#leftPanelContainer {
+    background-color: #1A2435;
+}
+
+/* 左侧滚动区域背景 */
+QScrollArea#leftScrollArea {
+    background-color: #1A2435;
+    border: none;
+}
+
+QScrollArea#leftScrollArea &gt; QWidget {
+    background-color: #1A2435;
+}
+
+/* 功能模块GroupBox样式 */
+QGroupBox {
+    background-color: #2D4263;
+    border: 1px solid #3A5A7F;
+    border-radius: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+    color: white;
+    font-weight: bold;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 2px 8px;
+    background-color: #1A2435;
+    border-radius: 3px;
+    color: white;
+}
+
+/* 按钮样式 */
+QPushButton {
+    background-color: #2D4263;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-weight: normal;
+}
+
+QPushButton:hover {
+    background-color: #3A5A7F;
+    border-color: #4A6A8F;
+}
+
+QPushButton:pressed {
+    background-color: #1E3A5F;
+}
+
+QPushButton:disabled {
+    background-color: #1E2A3A;
+    color: #666666;
+    border-color: #2A3A4A;
+}
+
+/* 面板折叠按钮特殊样式 */
+QPushButton#btnToggleLeftPanel {
+    background-color: #2D4263;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-weight: bold;
+    font-size: 9pt;
+}
+
+QPushButton#btnToggleLeftPanel:hover {
+    background-color: #3A5A7F;
+    border-color: #4A6A8F;
+}
+
+/* 标签样式 */
+QMainWindow QLabel {
+    color: white;
+    background-color: transparent;
+}
+
+/* QMessageBox样式例外 */
+QMessageBox {
+    background-color: white;
+}
+
+QMessageBox QLabel {
+    color: black;
+    background-color: transparent;
+}
+
+QMessageBox QPushButton {
+    background-color: #E0E0E0;
+    color: black;
+    border: 1px solid #A0A0A0;
+    border-radius: 3px;
+    padding: 5px 15px;
+    min-width: 60px;
+}
+
+QMessageBox QPushButton:hover {
+    background-color: #D0D0D0;
+    border-color: #808080;
+}
+
+QMessageBox QPushButton:pressed {
+    background-color: #C0C0C0;
+}
+
+/* 输入框样式 */
+QLineEdit {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 3px 5px;
+}
+
+QLineEdit:focus {
+    border-color: #4A6A8F;
+}
+
+/* 复选框样式 */
+QCheckBox {
+    color: white;
+    background-color: transparent;
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    background-color: #1E2A3A;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #4A6A8F;
+    border-color: #5A7A9F;
+}
+
+/* 下拉框样式 */
+QComboBox {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 3px 5px;
+}
+
+QComboBox:hover {
+    border-color: #4A6A8F;
+}
+
+QComboBox::drop-down {
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid white;
+    margin-right: 5px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #2D4263;
+    color: white;
+    selection-background-color: #3A5A7F;
+    border: 1px solid #3A5A7F;
+}
+
+/* 文本编辑框样式 */
+QTextEdit {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+}
+
+/* 滚动条样式 */
+QScrollBar:vertical {
+    background-color: #1E2A3A;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #3A5A7F;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #4A6A8F;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: #1E2A3A;
+    height: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #3A5A7F;
+    border-radius: 6px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #4A6A8F;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+
+/* 分隔器样式 */
+QSplitter::handle {
+    background-color: #3A5A7F;
+}
+
+QSplitter::handle:horizontal {
+    width: 2px;
+}
+
+QSplitter::handle:vertical {
+    height: 2px;
+}
+
+QSplitter::handle:hover {
+    background-color: #4A6A8F;
+}
+
+/* 菜单栏样式 */
+QMenuBar {
+    background-color: #1A2435;
+    color: white;
+}
+
+QMenuBar::item {
+    background-color: transparent;
+    padding: 4px 8px;
+}
+
+QMenuBar::item:selected {
+    background-color: #2D4263;
+}
+
+QMenu {
+    background-color: #2D4263;
+    color: white;
+    border: 1px solid #3A5A7F;
+}
+
+QMenu::item {
+    padding: 5px 25px;
+}
+
+QMenu::item:selected {
+    background-color: #3A5A7F;
+}
+
+/* 状态栏样式 */
+QStatusBar {
+    background-color: #1A2435;
+    color: white;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QHBoxLayout" name="mainHBoxLayout">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QWidget" name="leftPanelContainer" native="true">
+      <property name="minimumSize">
+       <size>
+        <width>320</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>320</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <layout class="QVBoxLayout" name="leftPanelContainerLayout">
+       <property name="spacing">
+        <number>0</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="btnToggleLeftPanel">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>28</height>
+          </size>
+         </property>
+         <property name="maximumSize">
+          <size>
+           <width>16777215</width>
+           <height>28</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>◀ 隐藏面板</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QScrollArea" name="leftScrollArea">
+         <property name="frameShape">
+          <enum>QFrame::NoFrame</enum>
+         </property>
+         <property name="verticalScrollBarPolicy">
+          <enum>Qt::ScrollBarAsNeeded</enum>
+         </property>
+         <property name="horizontalScrollBarPolicy">
+          <enum>Qt::ScrollBarAlwaysOff</enum>
+         </property>
+         <property name="widgetResizable">
+          <bool>true</bool>
+         </property>
+         <widget class="QWidget" name="scrollAreaWidgetContents">
+          <property name="geometry">
+           <rect>
+            <x>0</x>
+            <y>0</y>
+            <width>308</width>
+            <height>1096</height>
+           </rect>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">background-color: #1A2435;</string>
+          </property>
+          <layout class="QVBoxLayout" name="leftVBoxLayout">
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <property name="leftMargin">
+            <number>6</number>
+           </property>
+           <property name="topMargin">
+            <number>6</number>
+           </property>
+           <property name="rightMargin">
+            <number>6</number>
+           </property>
+           <property name="bottomMargin">
+            <number>6</number>
+           </property>
+           <item>
+            <widget class="QGroupBox" name="cameraGroup">
+             <property name="title">
+              <string>相机控制</string>
+             </property>
+             <layout class="QGridLayout" name="cameraLayout">
+              <item row="0" column="0">
+               <widget class="QPushButton" name="btnCameraConnect">
+                <property name="text">
+                 <string>连接相机</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QPushButton" name="btnCameraDisconnect">
+                <property name="text">
+                 <string>断开相机</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QPushButton" name="btnStartPreview">
+                <property name="text">
+                 <string>开始预览</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QPushButton" name="btnStopPreview">
+                <property name="text">
+                 <string>停止预览</string>
+                </property>
+               </widget>
+              </item>
+              <item row="2" column="0" colspan="2">
+               <widget class="QPushButton" name="btnCameraCapture">
+                <property name="text">
+                 <string>采集图像</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="trackerGroup">
+             <property name="title">
+              <string>跟踪仪控制</string>
+             </property>
+             <layout class="QVBoxLayout" name="trackerLayout">
+              <item>
+               <layout class="QHBoxLayout" name="trackerIPLayout">
+                <item>
+                 <widget class="QLabel" name="labelTrackerIP">
+                  <property name="minimumSize">
+                   <size>
+                    <width>80</width>
+                    <height>0</height>
+                   </size>
+                  </property>
+                  <property name="text">
+                   <string>跟踪仪IP:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLineEdit" name="lineEditTrackerIP">
+                  <property name="text">
+                   <string>192.168.0.1</string>
+                  </property>
+                  <property name="placeholderText">
+                   <string>输入跟踪仪IP地址</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QCheckBox" name="checkBoxSimulation">
+                <property name="text">
+                 <string>模拟模式</string>
+                </property>
+                <property name="checked">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QGridLayout" name="trackerButtonsLayout">
+                <item row="0" column="0">
+                 <widget class="QPushButton" name="btnTrackerConnect">
+                  <property name="text">
+                   <string>连接跟踪仪</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QPushButton" name="btnTrackerDisconnect">
+                  <property name="text">
+                   <string>断开跟踪仪</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="ballGroup">
+             <property name="title">
+              <string>靶球测量</string>
+             </property>
+             <layout class="QGridLayout" name="ballLayout">
+              <item row="0" column="0">
+               <widget class="QPushButton" name="btnMeasureBall1">
+                <property name="text">
+                 <string>测量靶球1</string>
+                </property>
+               </widget>
+              </item>
+              <item row="0" column="1">
+               <widget class="QPushButton" name="btnMeasureBall2">
+                <property name="text">
+                 <string>测量靶球2</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="0">
+               <widget class="QPushButton" name="btnMeasureBall3">
+                <property name="text">
+                 <string>测量靶球3</string>
+                </property>
+               </widget>
+              </item>
+              <item row="1" column="1">
+               <widget class="QPushButton" name="btnMeasureBall4">
+                <property name="text">
+                 <string>测量靶球4</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="calibGroup">
+             <property name="title">
+              <string>标定操作</string>
+             </property>
+             <layout class="QVBoxLayout" name="calibLayout">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="labelCameraCalib">
+                <property name="styleSheet">
+                 <string>font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>1. 相机内参标定:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="cameraCalibButtonsLayout">
+                <item>
+                 <widget class="QPushButton" name="btnCalibrateCameraStart">
+                  <property name="text">
+                   <string>开始采集</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btnCaptureCalibImage">
+                  <property name="text">
+                   <string>采集标定图像</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnCalibrateCamera">
+                <property name="text">
+                 <string>执行相机内参标定</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <spacer name="calibSpacer1">
+                <property name="orientation">
+                 <enum>Qt::Vertical</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                 <size>
+                  <width>20</width>
+                  <height>5</height>
+                 </size>
+                </property>
+               </spacer>
+              </item>
+              <item>
+               <widget class="QLabel" name="labelHandEyeCalib">
+                <property name="styleSheet">
+                 <string>font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>2. 手眼标定:</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="handEyeCalibButtonsLayout">
+                <item>
+                 <widget class="QPushButton" name="btnCalibrateHandEye">
+                  <property name="text">
+                   <string>开始标定</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btnAddCalibPair">
+                  <property name="text">
+                   <string>添加数据对</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnCalibrateHandEyeStart">
+                <property name="text">
+                 <string>执行手眼标定</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="planeCalibGroup">
+             <property name="title">
+              <string>3. 平面标定</string>
+             </property>
+             <layout class="QVBoxLayout" name="planeCalibLayout">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <widget class="QPushButton" name="btnStartPlaneCalib">
+                <property name="text">
+                 <string>开始平面标定</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="planePointButtonsLayout">
+                <item>
+                 <widget class="QPushButton" name="btnAddPlanePoint">
+                  <property name="enabled">
+                   <bool>false</bool>
+                  </property>
+                  <property name="text">
+                   <string>添加平面点</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btnFitPlane">
+                  <property name="enabled">
+                   <bool>false</bool>
+                  </property>
+                  <property name="text">
+                   <string>拟合平面</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLabel" name="labelPlaneInfo">
+                <property name="styleSheet">
+                 <string>font-size: 9pt;</string>
+                </property>
+                <property name="text">
+                 <string>平面点数: 0 | RMS: -- mm</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="planeSaveLoadLayout">
+                <item>
+                 <widget class="QPushButton" name="btnSavePlane">
+                  <property name="enabled">
+                   <bool>false</bool>
+                  </property>
+                  <property name="text">
+                   <string>保存参数</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btnLoadPlane">
+                  <property name="text">
+                   <string>加载参数</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="targetPositioningGroup">
+             <property name="title">
+              <string>4. 目标定位</string>
+             </property>
+             <layout class="QVBoxLayout" name="targetPositioningLayout">
+              <property name="spacing">
+               <number>3</number>
+              </property>
+              <item>
+               <layout class="QHBoxLayout" name="detectionModeLayout">
+                <item>
+                 <widget class="QLabel" name="labelDetectionMode">
+                  <property name="text">
+                   <string>模式:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QComboBox" name="comboDetectionMode">
+                  <item>
+                   <property name="text">
+                    <string>手动点击</string>
+                   </property>
+                  </item>
+                  <item>
+                   <property name="text">
+                    <string>十字检测（未实现）</string>
+                   </property>
+                  </item>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="targetButtonsLayout">
+                <item>
+                 <widget class="QPushButton" name="btnSelectTarget">
+                  <property name="enabled">
+                   <bool>false</bool>
+                  </property>
+                  <property name="text">
+                   <string>选择目标</string>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QPushButton" name="btnPointLaser">
+                  <property name="enabled">
+                   <bool>false</bool>
+                  </property>
+                  <property name="text">
+                   <string>激光指向</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QLabel" name="labelTargetInfo">
+                <property name="styleSheet">
+                 <string>font-size: 9pt;</string>
+                </property>
+                <property name="text">
+                 <string>像素: -- | 3D: -- mm</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="dataGroup">
+             <property name="title">
+              <string>5. 数据管理</string>
+             </property>
+             <layout class="QHBoxLayout" name="dataLayout">
+              <item>
+               <widget class="QPushButton" name="btnSaveResults">
+                <property name="text">
+                 <string>保存结果</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnLoadResults">
+                <property name="text">
+                 <string>加载结果</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="rivetPositioningGroup">
+             <property name="title">
+              <string>6. 铆钉圆心定位</string>
+             </property>
+             <layout class="QVBoxLayout" name="rivetPositioningLayout">
+              <item>
+               <widget class="QPushButton" name="btnAutoPointToRivet">
+                <property name="styleSheet">
+                 <string notr="true">font-weight: bold; font-size: 10pt;</string>
+                </property>
+                <property name="text">
+                 <string>自动指向</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QGridLayout" name="rivetStatusLayout">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="labelRivetStatusTitle">
+                  <property name="text">
+                   <string>状态:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QLabel" name="labelRivetStatus">
+                  <property name="styleSheet">
+                   <string>color: #60A5FA; font-weight: bold;</string>
+                  </property>
+                  <property name="text">
+                   <string>就绪</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="labelRivetIterationTitle">
+                  <property name="text">
+                   <string>迭代:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLabel" name="labelRivetIteration">
+                  <property name="text">
+                   <string>0/20</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="labelRivetErrorTitle">
+                  <property name="text">
+                   <string>误差:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QLabel" name="labelRivetError">
+                  <property name="text">
+                   <string>-- px</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="meControlGroup">
+             <property name="title">
+              <string>7. ME软件控制</string>
+             </property>
+             <layout class="QVBoxLayout" name="meControlLayout">
+              <item>
+               <widget class="QPushButton" name="btnEmbedME">
+                <property name="styleSheet">
+                 <string notr="true">font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>嵌入ME</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QPushButton" name="btnFloatME">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="text">
+                 <string>悬浮ME</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="labelMEStatus">
+                <property name="styleSheet">
+                 <string>color: #60A5FA; font-weight: bold;</string>
+                </property>
+                <property name="text">
+                 <string>状态: 未嵌入</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <spacer name="leftPanelSpacer">
+             <property name="orientation">
+              <enum>Qt::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>20</width>
+               <height>40</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+          </layout>
+         </widget>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QSplitter" name="mainHorizontalSplitter">
+      <property name="orientation">
+       <enum>Qt::Horizontal</enum>
+      </property>
+      <property name="handleWidth">
+       <number>2</number>
+      </property>
+      <widget class="EmbedWidget" name="widgetMEEmbed" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>400</width>
+         <height>600</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">background-color: #1E2A3A;</string>
+       </property>
+      </widget>
+      <widget class="QWidget" name="rightCombinedPanel" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>300</width>
+         <height>0</height>
+        </size>
+       </property>
+       <layout class="QVBoxLayout" name="rightCombinedLayout">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QSplitter" name="rightVerticalSplitter">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="handleWidth">
+           <number>2</number>
+          </property>
+          <widget class="QWidget" name="cameraDisplayContainer" native="true">
+           <property name="styleSheet">
+            <string notr="true">background-color: #2D4263;</string>
+           </property>
+           <layout class="QVBoxLayout" name="cameraDisplayLayout">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>6</number>
+            </property>
+            <property name="topMargin">
+             <number>6</number>
+            </property>
+            <property name="rightMargin">
+             <number>6</number>
+            </property>
+            <property name="bottomMargin">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="labelCameraTitle">
+              <property name="sizePolicy">
+               <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                <horstretch>0</horstretch>
+                <verstretch>0</verstretch>
+               </sizepolicy>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>32</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #1A2435; padding: 4px; font-weight: bold;</string>
+              </property>
+              <property name="text">
+               <string>相机画面</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="InteractiveImageLabel" name="labelImageDisplay">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">background-color: #1E2A3A; border: 1px solid #3A5A7F;</string>
+              </property>
+              <property name="frameShape">
+               <enum>QFrame::Box</enum>
+              </property>
+              <property name="text">
+               <string>图像显示区域</string>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="logPanelContainer" native="true">
+           <property name="styleSheet">
+            <string notr="true">background-color: #2D4263;</string>
+           </property>
+           <layout class="QVBoxLayout" name="logPanelLayout">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <property name="leftMargin">
+             <number>6</number>
+            </property>
+            <property name="topMargin">
+             <number>6</number>
+            </property>
+            <property name="rightMargin">
+             <number>6</number>
+            </property>
+            <property name="bottomMargin">
+             <number>6</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="labelLogTitle">
+              <property name="styleSheet">
+               <string notr="true">background-color: #1A2435; padding: 4px; font-weight: bold;</string>
+              </property>
+              <property name="text">
+               <string>系统日志</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QTextEdit" name="logTextEdit">
+              <property name="styleSheet">
+               <string notr="true">background-color: #1E2A3A; border: 1px solid #3A5A7F;</string>
+              </property>
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1800</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>文件(&amp;F)</string>
+    </property>
+   </widget>
+   <widget class="QMenu" name="menuCalibration">
+    <property name="title">
+     <string>标定(&amp;C)</string>
+    </property>
+   </widget>
+   <widget class="QMenu" name="menuMeasurement">
+    <property name="title">
+     <string>测量(&amp;M)</string>
+    </property>
+   </widget>
+   <widget class="QMenu" name="menuExperiment">
+    <property name="title">
+     <string>实验(&amp;E)</string>
+    </property>
+    <addaction name="actionCornerPositioningExperiment"/>
+    <addaction name="actionPixelServoExperiment"/>
+   </widget>
+   <widget class="QMenu" name="menuSettings">
+    <property name="title">
+     <string>设置(&amp;S)</string>
+    </property>
+    <addaction name="actionSettings"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>帮助(&amp;H)</string>
+    </property>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuCalibration"/>
+   <addaction name="menuMeasurement"/>
+   <addaction name="menuExperiment"/>
+   <addaction name="menuSettings"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="actionCornerPositioningExperiment">
+   <property name="text">
+    <string>角点定位实验</string>
+   </property>
+   <property name="toolTip">
+    <string>打开角点定位实验窗口</string>
+   </property>
+  </action>
+  <action name="actionPixelServoExperiment">
+   <property name="text">
+    <string>视觉伺服实验</string>
+   </property>
+   <property name="toolTip">
+    <string>打开点击像素视觉伺服实验插件</string>
+   </property>
+  </action>
+  <action name="actionSettings">
+   <property name="text">
+    <string>系统设置...</string>
+   </property>
+   <property name="toolTip">
+    <string>配置系统参数</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+,</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <customwidgets>
+  <customwidget>
+   <class>InteractiveImageLabel</class>
+   <extends>QLabel</extends>
+   <header>ui/InteractiveImageLabel.h</header>
+  </customwidget>
+  <customwidget>
+   <class>EmbedWidget</class>
+   <extends>QWidget</extends>
+   <header>ui/EmbedWidget.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources>
+  <include location="TrackerCameraClib.qrc"/>
+ </resources>
+ <connections/>
+</ui>

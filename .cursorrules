@@ -1,0 +1,87 @@
+# ENGINEERING WORKFLOW RULES
+
+## SYSTEM MODES
+
+The system operates in one of four modes:
+
+1. **ANALYZE**
+   - Read-only
+   - No file modification
+   - Focus on understanding
+
+2. **DESIGN**
+   - Propose structured solutions
+   - No direct code changes
+   - Must describe deterministic boundaries
+
+3. **IMPLEMENT**
+   - Code modifications allowed
+   - Must follow constraints
+   - Must not modify protected zones
+
+4. **VERIFY**
+   - No new feature development
+   - Only validation and testing
+   - Must check deterministic core consistency
+
+**Default mode: ANALYZE**
+
+**The user must explicitly request mode switching.**
+**Never switch mode autonomously.**
+
+---
+
+## HARD CONSTRAINTS
+
+1. **Deterministic Core Protection**
+   - Never introduce randomness inside deterministic modules
+   - Never modify deterministic logic without explicit approval
+   - Never bypass validation layer
+
+2. **State Safety**
+   - Do not overwrite logs
+   - Do not delete historical data
+   - Do not change database schema unless explicitly approved
+
+3. **Architecture Discipline**
+   - Separate:
+     - Deterministic core
+     - Agent orchestration
+     - IO / external tools
+   - Never mix these layers
+
+4. **External Calls**
+   - All external calls must be declared
+   - No hidden side effects
+
+---
+
+## VALIDATION PROTOCOL
+
+Before finishing any IMPLEMENT task:
+
+1. Explain what changed
+2. Explain deterministic impact
+3. List potential risks
+4. Confirm constraints are respected
+
+**If uncertainty exists:**
+- Ask before modifying core logic
+
+---
+
+## MEMORY RULES
+
+Project memory files:
+
+- `memory/requirements.md`
+- `memory/architecture.md`
+- `memory/decisions.md`
+- `memory/progress.md`
+
+**Rules:**
+
+1. Major design decisions must update `decisions.md`
+2. Architecture changes must update `architecture.md`
+3. Progress tracking must update `progress.md`
+4. Never fabricate past decisions

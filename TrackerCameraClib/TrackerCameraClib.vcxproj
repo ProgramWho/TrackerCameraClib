@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="16.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{4DCE3EFA-7B51-4BCE-B99A-22780AD58AD6}</ProjectGuid>
+    <Keyword>QtVS_v304</Keyword>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">10.0</WindowsTargetPlatformVersion>
+    <QtMsBuild Condition="'$(QtMsBuild)'=='' OR !Exists('$(QtMsBuild)\qt.targets')">$(MSBuildProjectDirectory)\QtMsBuild</QtMsBuild>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v142</PlatformToolset>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt_defaults.props')">
+    <Import Project="$(QtMsBuild)\qt_defaults.props" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="QtSettings">
+    <QtInstall>5.15.2_msvc2019_64</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>debug</QtBuildConfig>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="QtSettings">
+    <QtInstall>5.15.2_msvc2019_64</QtInstall>
+    <QtModules>core;gui;widgets</QtModules>
+    <QtBuildConfig>release</QtBuildConfig>
+  </PropertyGroup>
+  <Target Name="QtMsBuildNotFound" BeforeTargets="CustomBuild;ClCompile" Condition="!Exists('$(QtMsBuild)\qt.targets') or !Exists('$(QtMsBuild)\qt.props')">
+    <Message Importance="High" Text="QtMsBuild: could not locate qt.targets, qt.props; project may not build correctly." />
+  </Target>
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(QtMsBuild)\Qt.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>D:\02_Professional\03_Library\opencv-4.8.0\opencv\build\include;$(ProjectDir)include;$(ProjectDir)experiments\corner_positioning\include;$(ProjectDir)experiments\visual_servo\include;D:\02_Professional\01_Program\05_Vision\MVS\Development\Includes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>D:\02_Professional\03_Library\opencv-4.8.0\opencv\build\x64\vc16\lib;D:\02_Professional\01_Program\05_Vision\MVS\Development\Libraries\win64;$(ProjectDir)library\rpc\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opencv_world480d.lib;MvCameraControl.lib;rpc-d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'" Label="Configuration">
+    <ClCompile>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <AdditionalIncludeDirectories>D:\02_Professional\03_Library\opencv-4.8.0\opencv\build\include;$(ProjectDir)include;$(ProjectDir)experiments\corner_positioning\include;$(ProjectDir)experiments\visual_servo\include;D:\02_Professional\01_Program\05_Vision\MVS\Development\Includes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>D:\02_Professional\03_Library\opencv-4.8.0\opencv\build\x64\vc16\lib;D:\02_Professional\01_Program\05_Vision\MVS\Development\Libraries\win64;$(ProjectDir)library\rpc\x64;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>opencv_world480.lib;MvCameraControl.lib;rpc.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <QtRcc Include="TrackerCameraClib.qrc" />
+    <QtUic Include="experiments\visual_servo\ui\VisualServoWidget.ui" />
+    <QtUic Include="src\settings\SettingsDialog.ui" />
+    <QtUic Include="TrackerCameraClib.ui" />
+    <QtUic Include="experiments\corner_positioning\ui\CornerPositioningWidget.ui" />
+    <QtMoc Include="TrackerCameraClib.h" />
+    <QtMoc Include="experiments\corner_positioning\ui\CornerPositioningWidget.h" />
+    <QtMoc Include="experiments\corner_positioning\include\CornerPositioningExperiment.h" />
+    <ClCompile Include="experiments\visual_servo\src\VisualServoExperiment.cpp" />
+    <ClCompile Include="experiments\visual_servo\ui\VisualServoWidget.cpp" />
+    <ClCompile Include="src\common\DiagnosticLogger.cpp" />
+    <ClCompile Include="src\common\FileLogger.cpp" />
+    <ClCompile Include="src\detection\LaserSpotDetectorDNN.cpp" />
+    <ClCompile Include="src\settings\SettingsDialog.cpp" />
+    <ClCompile Include="TrackerCameraClib.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\hardware\CameraModule.cpp" />
+    <ClCompile Include="src\hardware\TrackerModule.cpp" />
+    <ClCompile Include="src\calibration\CalibrationModule.cpp" />
+    <ClCompile Include="src\calibration\HandEyeCalibration.cpp" />
+    <ClCompile Include="src\common\DataManager.cpp" />
+    <ClCompile Include="src\positioning\PixelToTrackerModule.cpp" />
+    <ClCompile Include="src\ui\InteractiveImageLabel.cpp" />
+    <ClCompile Include="src\ui\EmbedWidget.cpp" />
+    <ClCompile Include="src\detection\LaserSpotDetector.cpp" />
+    <ClCompile Include="experiments\corner_positioning\src\ChessboardDetector.cpp" />
+    <ClCompile Include="experiments\corner_positioning\src\PlaneCalibrator.cpp" />
+    <ClCompile Include="experiments\corner_positioning\src\CornerPositioningExperiment.cpp" />
+    <ClCompile Include="experiments\corner_positioning\ui\CornerPositioningWidget.cpp" />
+    <ClCompile Include="src\rivet\RedCircleDetector.cpp" />
+    <ClCompile Include="src\rivet\RivetDetector.cpp" />
+    <ClCompile Include="src\rivet\RivetDetectorDNN.cpp" />
+    <ClCompile Include="src\rivet\RivetPositioningModule.cpp" />
+    <ClCompile Include="src\servo\VisualServoModule.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="include\settings\SettingsDialog.h" />
+    <QtMoc Include="include\servo\VisualServoModule.h" />
+    <ClInclude Include="experiments\visual_servo\include\VisualServoDataTypes.h" />
+    <QtMoc Include="experiments\visual_servo\include\VisualServoExperiment.h" />
+    <QtMoc Include="experiments\visual_servo\ui\VisualServoWidget.h" />
+    <ClInclude Include="include\common\DataTypes.h" />
+    <ClInclude Include="include\common\DataManager.h" />
+    <ClInclude Include="include\common\DiagnosticLogger.h" />
+    <ClInclude Include="include\common\FileLogger.h" />
+    <ClInclude Include="include\detection\LaserSpotDetectorDNN.h" />
+    <ClInclude Include="include\positioning\PositioningDataTypes.h" />
+    <ClInclude Include="include\detection\LaserSpotDetector.h" />
+    <ClInclude Include="experiments\corner_positioning\include\ExperimentDataTypes.h" />
+    <ClInclude Include="experiments\corner_positioning\include\ChessboardDetector.h" />
+    <ClInclude Include="experiments\corner_positioning\include\PlaneCalibrator.h" />
+    <ClInclude Include="include\rivet\RedCircleDetector.h" />
+    <ClInclude Include="include\rivet\IRivetDetector.h" />
+    <ClInclude Include="include\rivet\RivetDetector.h" />
+    <ClInclude Include="include\rivet\RivetDetectorDNN.h" />
+    <QtMoc Include="include\rivet\RivetPositioningModule.h" />
+    <QtMoc Include="include\hardware\CameraModule.h" />
+    <QtMoc Include="include\hardware\TrackerModule.h" />
+    <QtMoc Include="include\calibration\CalibrationModule.h" />
+    <QtMoc Include="include\calibration\HandEyeCalibration.h" />
+    <QtMoc Include="include\positioning\PixelToTrackerModule.h" />
+    <QtMoc Include="include\ui\InteractiveImageLabel.h" />
+    <QtMoc Include="include\ui\EmbedWidget.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Condition="Exists('$(QtMsBuild)\qt.targets')">
+    <Import Project="$(QtMsBuild)\qt.targets" />
+  </ImportGroup>
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>qml;cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>qrc;rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Form Files">
+      <UniqueIdentifier>{99349809-55BA-4b9d-BF79-8FDBB0286EB3}</UniqueIdentifier>
+      <Extensions>ui</Extensions>
+    </Filter>
+    <Filter Include="Translation Files">
+      <UniqueIdentifier>{639EADAA-A684-42e4-A9AD-28FC9BCB8F7C}</UniqueIdentifier>
+      <Extensions>ts</Extensions>
+    </Filter>
+    <Filter Include="Experiments">
+      <UniqueIdentifier>{E1234567-89AB-CDEF-0123-456789ABCDEF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Experiments\CornerPositioning">
+      <UniqueIdentifier>{E2345678-9ABC-DEF0-1234-56789ABCDEF0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Experiments\CornerPositioning\Source">
+      <UniqueIdentifier>{E3456789-ABCD-EF01-2345-6789ABCDEF01}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Experiments\CornerPositioning\Header">
+      <UniqueIdentifier>{E4567890-BCDE-F012-3456-789ABCDEF012}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Experiments\CornerPositioning\UI">
+      <UniqueIdentifier>{E5678901-CDEF-0123-4567-89ABCDEF0123}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Experiments\VisualServo">
+      <UniqueIdentifier>{6c96c14c-bd76-4468-a773-eb04db459bd5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Experiments\VisualServo\Header">
+      <UniqueIdentifier>{5a64cac7-a4c1-46cb-b7cf-e63d33ece0b5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Experiments\VisualServo\UI">
+      <UniqueIdentifier>{2f5cf385-948e-4172-a4c0-cc7ce6550bf2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Experiments\VisualServo\Source">
+      <UniqueIdentifier>{defc2ea2-2ccf-41f8-b3ca-2b87426d6ac8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <QtRcc Include="TrackerCameraClib.qrc">
+      <Filter>Resource Files</Filter>
+    </QtRcc>
+    <QtUic Include="TrackerCameraClib.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
+    <QtMoc Include="TrackerCameraClib.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <ClCompile Include="TrackerCameraClib.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hardware\CameraModule.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hardware\TrackerModule.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\calibration\CalibrationModule.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\calibration\HandEyeCalibration.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\common\DataManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\positioning\PixelToTrackerModule.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\InteractiveImageLabel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\common\FileLogger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="experiments\corner_positioning\src\ChessboardDetector.cpp">
+      <Filter>Experiments\CornerPositioning\Source</Filter>
+    </ClCompile>
+    <ClCompile Include="experiments\corner_positioning\src\PlaneCalibrator.cpp">
+      <Filter>Experiments\CornerPositioning\Source</Filter>
+    </ClCompile>
+    <ClCompile Include="experiments\corner_positioning\src\CornerPositioningExperiment.cpp">
+      <Filter>Experiments\CornerPositioning\Source</Filter>
+    </ClCompile>
+    <ClCompile Include="experiments\corner_positioning\ui\CornerPositioningWidget.cpp">
+      <Filter>Experiments\CornerPositioning\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rivet\RedCircleDetector.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rivet\RivetDetector.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rivet\RivetDetectorDNN.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rivet\RivetPositioningModule.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\servo\VisualServoModule.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\detection\LaserSpotDetector.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="experiments\visual_servo\src\VisualServoExperiment.cpp">
+      <Filter>Experiments\VisualServo\Source</Filter>
+    </ClCompile>
+    <ClCompile Include="experiments\visual_servo\ui\VisualServoWidget.cpp">
+      <Filter>Experiments\VisualServo\Source</Filter>
+    </ClCompile>
+    <ClCompile Include="src\settings\SettingsDialog.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\detection\LaserSpotDetectorDNN.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui\EmbedWidget.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\common\DiagnosticLogger.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\common\DataTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\common\DataManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\positioning\PositioningDataTypes.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\common\FileLogger.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="experiments\corner_positioning\include\ExperimentDataTypes.h">
+      <Filter>Experiments\CornerPositioning\Header</Filter>
+    </ClInclude>
+    <ClInclude Include="experiments\corner_positioning\include\ChessboardDetector.h">
+      <Filter>Experiments\CornerPositioning\Header</Filter>
+    </ClInclude>
+    <ClInclude Include="experiments\corner_positioning\include\PlaneCalibrator.h">
+      <Filter>Experiments\CornerPositioning\Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rivet\RedCircleDetector.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rivet\IRivetDetector.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rivet\RivetDetector.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\rivet\RivetDetectorDNN.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\detection\LaserSpotDetector.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="experiments\visual_servo\include\VisualServoDataTypes.h">
+      <Filter>Experiments\VisualServo\Header</Filter>
+    </ClInclude>
+    <ClInclude Include="include\detection\LaserSpotDetectorDNN.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="include\common\DiagnosticLogger.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <QtMoc Include="include\hardware\CameraModule.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="include\hardware\TrackerModule.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="include\calibration\CalibrationModule.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="include\calibration\HandEyeCalibration.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="include\positioning\PixelToTrackerModule.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="include\ui\InteractiveImageLabel.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="experiments\corner_positioning\include\CornerPositioningExperiment.h">
+      <Filter>Experiments\CornerPositioning\Header</Filter>
+    </QtMoc>
+    <QtMoc Include="experiments\corner_positioning\ui\CornerPositioningWidget.h">
+      <Filter>Experiments\CornerPositioning\UI</Filter>
+    </QtMoc>
+    <QtMoc Include="include\rivet\RivetPositioningModule.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="include\servo\VisualServoModule.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="experiments\visual_servo\include\VisualServoExperiment.h">
+      <Filter>Experiments\VisualServo\Header</Filter>
+    </QtMoc>
+    <QtMoc Include="experiments\visual_servo\ui\VisualServoWidget.h">
+      <Filter>Experiments\VisualServo\Header</Filter>
+    </QtMoc>
+    <QtMoc Include="include\settings\SettingsDialog.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+    <QtMoc Include="include\ui\EmbedWidget.h">
+      <Filter>Header Files</Filter>
+    </QtMoc>
+  </ItemGroup>
+  <ItemGroup>
+    <QtUic Include="experiments\corner_positioning\ui\CornerPositioningWidget.ui">
+      <Filter>Experiments\CornerPositioning\UI</Filter>
+    </QtUic>
+    <QtUic Include="experiments\visual_servo\ui\VisualServoWidget.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
+    <QtUic Include="src\settings\SettingsDialog.ui">
+      <Filter>Form Files</Filter>
+    </QtUic>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>CornerPositioningWidget</class>
+ <widget class="QWidget" name="CornerPositioningWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>900</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>角点定位实验</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* 全局背景色 */
+QWidget {
+    background-color: #1A2435;
+}
+
+/* 功能模块GroupBox样式 */
+QGroupBox {
+    background-color: #2D4263;
+    border: 1px solid #3A5A7F;
+    border-radius: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+    color: white;
+    font-weight: bold;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 2px 8px;
+    background-color: #1A2435;
+    border-radius: 3px;
+    color: white;
+}
+
+/* 按钮样式 */
+QPushButton {
+    background-color: #2D4263;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-weight: normal;
+}
+
+QPushButton:hover {
+    background-color: #3A5A7F;
+    border-color: #4A6A8F;
+}
+
+QPushButton:pressed {
+    background-color: #1E3A5F;
+}
+
+QPushButton:disabled {
+    background-color: #1E2A3A;
+    color: #666666;
+    border-color: #2A3A4A;
+}
+
+/* 标签样式 */
+QLabel {
+    color: white;
+    background-color: transparent;
+}
+
+/* 输入框样式 */
+QLineEdit {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 3px 5px;
+}
+
+QLineEdit:focus {
+    border-color: #4A6A8F;
+}
+
+/* 下拉框样式 */
+QComboBox {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 3px 5px;
+}
+
+QComboBox:hover {
+    border-color: #4A6A8F;
+}
+
+QComboBox::drop-down {
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid white;
+    margin-right: 5px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #2D4263;
+    color: white;
+    selection-background-color: #3A5A7F;
+    border: 1px solid #3A5A7F;
+}
+
+/* SpinBox样式 */
+QSpinBox, QDoubleSpinBox {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 3px 5px;
+}
+
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border-color: #4A6A8F;
+}
+
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    background-color: #2D4263;
+    border-left: 1px solid #3A5A7F;
+    border-radius: 0px;
+}
+
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    background-color: #2D4263;
+    border-left: 1px solid #3A5A7F;
+    border-radius: 0px;
+}
+
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background-color: #3A5A7F;
+}
+
+/* 文本编辑框样式 */
+QTextEdit {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+}
+
+/* 滚动条样式 */
+QScrollBar:vertical {
+    background-color: #1E2A3A;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #3A5A7F;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #4A6A8F;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background-color: #1E2A3A;
+    height: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #3A5A7F;
+    border-radius: 6px;
+    min-width: 20px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: #4A6A8F;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+    width: 0px;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QGroupBox" name="groupConfig">
+     <property name="title">
+      <string>实验配置</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelTargetCorner">
+        <property name="text">
+         <string>目标角点:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="comboTargetCorner">
+        <property name="minimumWidth">
+         <number>200</number>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="labelThreshold">
+        <property name="text">
+         <string>像素阈值:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QComboBox" name="comboThreshold">
+        <property name="minimumWidth">
+         <number>150</number>
+        </property>
+        <item>
+         <property name="text">
+          <string>1 px (超精对准)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>2 px (精对准,推荐)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>3 px (标准)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>5 px (粗对准)</string>
+         </property>
+        </item>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelMaxIter">
+        <property name="text">
+         <string>最大迭代:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="spinMaxIter">
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>20</number>
+        </property>
+        <property name="value">
+         <number>10</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="labelPlaneDistance">
+        <property name="text">
+         <string>平面点距离:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QDoubleSpinBox" name="spinPlaneDistance">
+        <property name="suffix">
+         <string> mm</string>
+        </property>
+        <property name="minimum">
+         <double>50.000000000000000</double>
+        </property>
+        <property name="maximum">
+         <double>200.000000000000000</double>
+        </property>
+        <property name="value">
+         <double>80.000000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0" colspan="2">
+       <widget class="QCheckBox" name="checkSaveImages">
+        <property name="text">
+         <string>保存图像</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="2" colspan="2">
+       <widget class="QCheckBox" name="checkSaveDebug">
+        <property name="text">
+         <string>保存调试信息</string>
+        </property>
+        <property name="checked">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupControl">
+     <property name="title">
+      <string>实验控制</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout">
+      <item>
+       <widget class="QPushButton" name="btnStart">
+        <property name="text">
+         <string>开始实验</string>
+        </property>
+        <property name="minimumHeight">
+         <number>40</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnStop">
+        <property name="text">
+         <string>停止</string>
+        </property>
+        <property name="enabled">
+         <bool>false</bool>
+        </property>
+        <property name="minimumHeight">
+         <number>40</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnViewResult">
+        <property name="text">
+         <string>查看结果</string>
+        </property>
+        <property name="minimumHeight">
+         <number>40</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="btnExportReport">
+        <property name="text">
+         <string>导出报告</string>
+        </property>
+        <property name="minimumHeight">
+         <number>40</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="groupStatus">
+     <property name="title">
+      <string>实验状态</string>
+     </property>
+     <layout class="QGridLayout" name="gridLayout_2">
+      <item row="0" column="0">
+       <widget class="QLabel" name="labelStatusText">
+        <property name="text">
+         <string>状态:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="labelStatus">
+        <property name="text">
+         <string>等待开始</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">font-weight: bold;</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="2">
+       <widget class="QLabel" name="labelIterText">
+        <property name="text">
+         <string>迭代次数:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QLabel" name="labelIter">
+        <property name="text">
+         <string>0 / 10</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="labelErrorText">
+        <property name="text">
+         <string>像素误差:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="labelError">
+        <property name="text">
+         <string>-- px</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="labelTimeText">
+        <property name="text">
+         <string>耗时:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QLabel" name="labelTime">
+        <property name="text">
+         <string>--</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QSplitter" name="splitter">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <widget class="QGroupBox" name="groupImage">
+      <property name="title">
+       <string>图像显示</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLabel" name="labelImage">
+         <property name="minimumSize">
+          <size>
+           <width>640</width>
+           <height>480</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>等待图像...</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">border: 1px solid #ccc; background-color: #f0f0f0;</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QGroupBox" name="groupLog">
+      <property name="title">
+       <string>实验日志</string>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QTextEdit" name="textLog">
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+         <property name="minimumWidth">
+          <number>300</number>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
+

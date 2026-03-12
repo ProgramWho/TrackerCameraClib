@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SettingsDialog</class>
+ <widget class="QDialog" name="SettingsDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>500</width>
+    <height>400</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>系统设置</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+/* 全局背景色 */
+QDialog {
+    background-color: #1A2435;
+}
+
+/* 功能模块GroupBox样式 */
+QGroupBox {
+    background-color: #2D4263;
+    border: 1px solid #3A5A7F;
+    border-radius: 4px;
+    margin-top: 8px;
+    padding-top: 8px;
+    color: white;
+    font-weight: bold;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 2px 8px;
+    background-color: #1A2435;
+    border-radius: 3px;
+    color: white;
+}
+
+/* 按钮样式 */
+QPushButton {
+    background-color: #2D4263;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-weight: normal;
+}
+
+QPushButton:hover {
+    background-color: #3A5A7F;
+    border-color: #4A6A8F;
+}
+
+QPushButton:pressed {
+    background-color: #1E3A5F;
+}
+
+QPushButton:disabled {
+    background-color: #1E2A3A;
+    color: #666666;
+    border-color: #2A3A4A;
+}
+
+/* 标签样式 */
+QLabel {
+    color: white;
+    background-color: transparent;
+}
+
+/* 下拉框样式 */
+QComboBox {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 3px 5px;
+}
+
+QComboBox:hover {
+    border-color: #4A6A8F;
+}
+
+QComboBox::drop-down {
+    border: none;
+}
+
+QComboBox::down-arrow {
+    image: none;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid white;
+    margin-right: 5px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #2D4263;
+    color: white;
+    selection-background-color: #3A5A7F;
+    border: 1px solid #3A5A7F;
+}
+
+/* SpinBox样式 */
+QSpinBox, QDoubleSpinBox {
+    background-color: #1E2A3A;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-radius: 3px;
+    padding: 3px 5px;
+}
+
+QSpinBox:focus, QDoubleSpinBox:focus {
+    border-color: #4A6A8F;
+}
+
+QSpinBox::up-button, QDoubleSpinBox::up-button {
+    background-color: #2D4263;
+    border-left: 1px solid #3A5A7F;
+    border-radius: 0px;
+}
+
+QSpinBox::down-button, QDoubleSpinBox::down-button {
+    background-color: #2D4263;
+    border-left: 1px solid #3A5A7F;
+    border-radius: 0px;
+}
+
+QSpinBox::up-button:hover, QDoubleSpinBox::up-button:hover,
+QSpinBox::down-button:hover, QDoubleSpinBox::down-button:hover {
+    background-color: #3A5A7F;
+}
+
+/* TabWidget样式 */
+QTabWidget::pane {
+    border: 1px solid #3A5A7F;
+    background-color: #1A2435;
+}
+
+QTabBar::tab {
+    background-color: #2D4263;
+    color: white;
+    border: 1px solid #3A5A7F;
+    border-bottom: none;
+    padding: 5px 10px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background-color: #3A5A7F;
+}
+
+QTabBar::tab:hover {
+    background-color: #3A5A7F;
+}
+
+/* 滚动条样式 */
+QScrollBar:vertical {
+    background-color: #1E2A3A;
+    width: 12px;
+    border-radius: 6px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #3A5A7F;
+    border-radius: 6px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #4A6A8F;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+   </string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tabRivetPositioning">
+      <attribute name="title">
+       <string>铆钉定位</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QGroupBox" name="groupBoxRivetSettings">
+         <property name="title">
+          <string>铆钉圆心定位设置</string>
+         </property>
+         <layout class="QFormLayout" name="formLayout">
+          <property name="labelAlignment">
+           <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+          </property>
+          <item row="0" column="0">
+           <widget class="QLabel" name="labelMaxIterations">
+            <property name="text">
+             <string>最大迭代次数：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QSpinBox" name="spinBoxMaxIterations">
+            <property name="minimum">
+             <number>5</number>
+            </property>
+            <property name="maximum">
+             <number>50</number>
+            </property>
+            <property name="value">
+             <number>20</number>
+            </property>
+            <property name="suffix">
+             <string> 次</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="labelMaxIterationsHint">
+            <property name="text">
+             <string>说明：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLabel" name="labelMaxIterationsDesc">
+            <property name="text">
+             <string>（范围：5-50次，推荐：10-30次）</string>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">color: #888888; font-size: 9pt;</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="labelThreshold">
+            <property name="text">
+             <string>收敛阈值：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QDoubleSpinBox" name="doubleSpinBoxThreshold">
+            <property name="minimum">
+             <double>0.100000000000000</double>
+            </property>
+            <property name="maximum">
+             <double>5.000000000000000</double>
+            </property>
+            <property name="singleStep">
+             <double>0.100000000000000</double>
+            </property>
+            <property name="value">
+             <double>0.500000000000000</double>
+            </property>
+            <property name="suffix">
+             <string> px</string>
+            </property>
+            <property name="decimals">
+             <number>2</number>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="labelThresholdHint">
+            <property name="text">
+             <string>说明：</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QLabel" name="labelThresholdDesc">
+            <property name="text">
+             <string>（范围：0.1-5.0像素，推荐：0.5-2.0像素）</string>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">color: #888888; font-size: 9pt;</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBoxDetectionMode">
+         <property name="title">
+          <string>检测模式</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayoutDetectionMode">
+          <item>
+           <widget class="QRadioButton" name="radioOnceDetection">
+            <property name="text">
+             <string>一次检测（推荐，避免激光点干扰）</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+            <property name="toolTip">
+             <string>首次检测后缓存结果，后续迭代不再重复检测红圈和铆钉圆。适合固定相机场景。</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QRadioButton" name="radioMultipleDetection">
+            <property name="text">
+             <string>多次检测（适合相机移动场景）</string>
+            </property>
+            <property name="toolTip">
+             <string>每次迭代都重新检测红圈和铆钉圆。适合相机视角变化的场景。</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBoxLaserDetectionMethod">
+         <property name="title">
+          <string>激光点检测方法</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayoutLaserMethod">
+          <item>
+           <widget class="QRadioButton" name="radioDeepLearningMethod">
+            <property name="text">
+             <string>深度学习方法（推荐，准确率高）</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+            <property name="toolTip">
+             <string>使用 YOLOv8 ONNX 模型检测激光点，准确率高，抗干扰能力强。</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QRadioButton" name="radioTraditionalMethod">
+            <property name="text">
+             <string>传统方法（HSV颜色过滤 + 亮度峰值）</string>
+            </property>
+            <property name="toolTip">
+             <string>使用传统图像处理方法检测激光点，速度快，但对光照和背景敏感。</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="groupBoxRivetDetectionMethod">
+         <property name="title">
+          <string>铆钉圆检测方法</string>
+         </property>
+         <layout class="QVBoxLayout" name="verticalLayoutRivetMethod">
+          <item>
+           <widget class="QRadioButton" name="radioRivetDeepLearning">
+            <property name="text">
+             <string>深度学习方法（推荐，准确率高）</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+            <property name="toolTip">
+             <string>使用 YOLOv8 ONNX 模型检测铆钉圆，准确率高，鲁棒性强。</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QRadioButton" name="radioRivetTraditional">
+            <property name="text">
+             <string>传统方法（Canny边缘检测 + 轮廓拟合）</string>
+            </property>
+            <property name="toolTip">
+             <string>使用传统图像处理方法检测铆钉圆，速度快，但对光照和边缘质量敏感。</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabOtherSettings">
+      <attribute name="title">
+       <string>其他设置</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <widget class="QLabel" name="labelOtherSettings">
+         <property name="text">
+          <string>更多设置功能开发中...</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+         <property name="styleSheet">
+          <string notr="true">color: gray; font-size: 10pt;</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="verticalSpacer_2">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok|QDialogButtonBox::RestoreDefaults</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
+
